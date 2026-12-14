@@ -27,6 +27,9 @@ function App() {
     setDuree("");
     setFormateur("");
   };
+  const supprimerFormation = (id) => {
+    setFormations(formations.filter((f) => f.id !== id));
+  };
 
   return (
     <div className="container">
@@ -65,6 +68,7 @@ function App() {
         />
 
         <button type="submit">Ajouter</button>
+        <button onClick={() => supprimerFormation(f.id)}>Supprimer</button>
       </form>
 
       <h3>Liste des formations</h3>
